@@ -13,23 +13,64 @@ import {
   LayoutDashboard,
 } from "lucide-react";
 import Image from "next/image";
+import { useAuth } from "@/context/AuthContext"; // Importe o contexto
 
 type SidebarProps = {
   isOpen: boolean;
 };
 
-const navLinks = [
-  { href: "/", label: "Home", icon: LayoutDashboard },
-  { href: "/clients", label: "Clientes", icon: Users },
-  { href: "/employees", label: "Funcionários", icon: Building },
-  { href: "/suppliers", label: "Fornecedores", icon: Truck },
-  { href: "/products", label: "Produtos", icon: Package },
-  { href: "/sellings", label: "Vendas", icon: ShoppingCart },
-  { href: "/settings", label: "Configurações", icon: Settings },
-];
-
 export function Sidebar({ isOpen }: SidebarProps) {
   const pathname = usePathname();
+  const { user, logout } = useAuth(); // Pegue o usuário logado e função de logout
+
+  // Defina quem pode ver o quê
+  const allNavLinks = [
+    {
+      href: "/",
+      label: "Home",
+      icon: LayoutDashboard,
+      roles: ["admin", "employee"],
+    },
+    { href: "/clients", label: "Clientes", icon: Users, roles: ["admin"] },
+    {
+      href: "/employees",
+      label: "Funcionários",
+      icon: Building,
+      roles: ["admin"],
+    },
+    {
+      href: "/suppliers",
+      label: "Fornecedores",
+      icon: Truck,
+      roles: ["admin"],
+    },
+    {
+      href: "/products",
+      label: "Produtos",
+      icon: Package,
+      roles: ["admin", "employee"],
+    },
+    {
+      href: "/sellings",
+      label: "Vendas",
+      icon: ShoppingCart,
+      roles: ["admin", "employee"],
+    },
+    {
+      href: "/settings",
+      label: "Configurações",
+      icon: Settings,
+      roles: ["admin"],
+    },
+  ];
+
+  // Filtra os links
+  const filteredLinks = allNavLinks.filter((link) => {
+    if (!user) return false;
+    if (user.is_admin) return true; // Admin vê tudo
+    if (user.is_employee && link.roles.includes("employee")) return true;
+    return false;
+  });
 
   return (
     <aside
@@ -64,7 +105,7 @@ export function Sidebar({ isOpen }: SidebarProps) {
 
       <div className="mt-6 flex flex-1 flex-col justify-between">
         <nav className="-mx-3 space-y-2">
-          {navLinks.map((link) => {
+          {filteredLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
@@ -92,9 +133,9 @@ export function Sidebar({ isOpen }: SidebarProps) {
         </nav>
 
         <div className="-mx-3">
-          <Link
-            href="#"
-            className={`flex transform items-center rounded-lg px-3 py-2
+          <button
+            onClick={logout}
+            className={`flex w-full transform items-center rounded-lg px-3 py-2
               text-gray-600 transition-colors duration-300 ease-in-out
               overflow-hidden hover:bg-gray-100 hover:text-gray-700
               ${isOpen ? "" : "justify-center"}`}
@@ -106,7 +147,7 @@ export function Sidebar({ isOpen }: SidebarProps) {
                 Sair
               </span>
             )}
-          </Link>
+          </button>
         </div>
       </div>
     </aside>
