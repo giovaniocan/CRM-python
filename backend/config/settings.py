@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'employees',
     'clients',
     'suppliers',
+    'products',
     'rest_framework_simplejwt',
 ]
 
