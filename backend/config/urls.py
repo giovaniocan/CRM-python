@@ -17,8 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from config.views import CustomLoginView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    path('api/token/', CustomLoginView.as_view(), name='login'), # Única rota necessária
+
     path('api/', include('employees.urls')),
     path('api/', include('clients.urls')),
     path('api/', include('suppliers.urls')),

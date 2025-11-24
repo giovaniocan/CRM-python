@@ -1,20 +1,30 @@
 version: "3.8"
 
 services:
-  db:
-    image: postgres:16
-    container_name: crm_postgres_db
-    environment:
-      # Credenciais fixas para o banco de dados
-      POSTGRES_USER: crm_user
-      POSTGRES_PASSWORD: crm_pass
-      POSTGRES_DB: crm_db
-    ports:
-      # Expõe a porta 5432 do container para a porta 5432 do seu localhost
-      - "5432:5432"
+  backend:
+    build: ./backend
+    container_name: crm_backend
+    command: sh -c "python manage.py migrate && python manage.py init_admin && python manage.py runserver 0.0.0.0:8000"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-    restart: always
+      # Monta a pasta local para dentro do container para persistir o db.sqlite3 e permitir hot-reload
+      - ./backend:/app
+    ports:
+      - "8000:8000"
 
-volumes:
-  postgres_data:
+  # frontend:
+  #   build: ./frontend
+  #   container_name: crm_frontend
+  #   # Usa o script de desenvolvimento do seu package.json
+  #   command: npm run dev
+  #   volumes:
+  #     # Monta o código fonte para hot-reload
+  #     - ./frontend:/app
+  #     # Garante que o node_modules do container não seja sobrescrito pelo local se forem diferentes
+  #     - /app/node_modules
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     # Aponta para o backend exposto na sua máquina local
+  #     - NEXT_PUBLIC_DJANGO_API_URL=http://localhost:8000/api
+  #   depends_on:
+  #     - backend

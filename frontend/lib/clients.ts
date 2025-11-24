@@ -1,11 +1,11 @@
-import { API_URL } from "./apiConfig";
+import { API_URL, getAuthHeaders } from "./apiConfig";
 import type { NewClient } from "./definitions";
 
 export async function createClient(clientData: NewClient) {
   try {
     const response = await fetch(`${API_URL}/clients/`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
       body: JSON.stringify(clientData),
     });
 
@@ -28,7 +28,7 @@ export async function updateClient(clientId: number, clientData: NewClient) {
   try {
     const response = await fetch(`${API_URL}/clients/${clientId}/`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
       body: JSON.stringify(clientData),
     });
     if (!response.ok) throw new Error("Erro ao atualizar cliente");
@@ -43,13 +43,12 @@ export async function deleteClient(clientId: number) {
   try {
     const response = await fetch(`${API_URL}/clients/${clientId}/`, {
       method: "DELETE",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
     });
     if (!response.ok) throw new Error("Erro ao deletar cliente");
-    
-    // CORREÇÃO: Não tenta ler JSON se for 204 No Content
+
     if (response.status === 204) {
-        return { success: true };
+      return { success: true };
     }
 
     return await response.json();
@@ -63,7 +62,7 @@ export async function listClients() {
   try {
     const response = await fetch(`${API_URL}/clients/`, {
       method: "GET",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
     });
     if (!response.ok) throw new Error("Erro ao buscar clientes");
     return await response.json();
@@ -77,7 +76,7 @@ export async function getClient(clientId: number) {
   try {
     const response = await fetch(`${API_URL}/clients/${clientId}/`, {
       method: "GET",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
     });
     if (!response.ok) throw new Error("Erro ao buscar cliente");
     return await response.json();

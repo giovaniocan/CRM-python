@@ -4,16 +4,14 @@ FROM python:3.12-slim
 # Define o diretório de trabalho
 WORKDIR /app
 
-# Instala as dependências do Django
-# (Baseado no seu README.md e na necessidade do Postgres)
-RUN pip install \
-    django==5.2.7 \
-    djangorestframework==3.16.1 \
-    django-cors-headers==4.9.0 \
-    psycopg2-binary
+# Copia o arquivo de requisitos PRIMEIRO (para aproveitar o cache do Docker)
+COPY requirements.txt .
 
-# Copia o código-fonte do backend para o container
+# Instala as dependências listadas no arquivo
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copia o restante do código-fonte do backend para o container
 COPY . .
 
-# A porta 8000 será exposta (o docker-compose fará o mapeamento)
+# A porta 8000 será exposta
 EXPOSE 8000
