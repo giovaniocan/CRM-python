@@ -1,14 +1,21 @@
+# backend/employees/management/commands/init_admin.py
 import os
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 
 class Command(BaseCommand):
-    help = 'Cria um superusuário automaticamente se ele não existir'
+    help = 'Cria um superusuário e grupos iniciais'
 
     def handle(self, *args, **options):
         User = get_user_model()
         
-        # Dados "Hardcoded" (Você pode mudar aqui se quiser)
+        # 1. Criar Grupo de Funcionários se não existir
+        if not Group.objects.filter(name='Funcionarios').exists():
+            Group.objects.create(name='Funcionarios')
+            print("Grupo 'Funcionarios' criado.")
+
+        # 2. Criar Superusuário
         username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'admin')
         email = os.environ.get('DJANGO_SUPERUSER_EMAIL', 'admin@mojuro.com')
         password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', 'admin123')

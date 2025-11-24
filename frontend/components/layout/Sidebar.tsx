@@ -48,7 +48,7 @@ export function Sidebar({ isOpen }: SidebarProps) {
       href: "/products",
       label: "Produtos",
       icon: Package,
-      roles: ["admin", "employee"],
+      roles: ["admin"],
     },
     {
       href: "/sellings",

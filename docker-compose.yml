@@ -11,20 +11,20 @@ services:
     ports:
       - "8000:8000"
 
-  frontend:
-    build: ./frontend
-    container_name: crm_frontend
-    # Usa o script de desenvolvimento do seu package.json
-    command: npm run dev
-    volumes:
-      # Monta o código fonte para hot-reload
-      - ./frontend:/app
-      # Garante que o node_modules do container não seja sobrescrito pelo local se forem diferentes
-      - /app/node_modules
-    ports:
-      - "3000:3000"
-    environment:
-      # Aponta para o backend exposto na sua máquina local
-      - NEXT_PUBLIC_DJANGO_API_URL=http://localhost:8000/api
-    depends_on:
-      - backend
+  # frontend:
+  #   build: ./frontend
+  #   container_name: crm_frontend
+  #   # Usa o script de desenvolvimento do seu package.json
+  #   command: npm run dev
+  #   volumes:
+  #     # Monta o código fonte para hot-reload
+  #     - ./frontend:/app
+  #     # Garante que o node_modules do container não seja sobrescrito pelo local se forem diferentes
+  #     - /app/node_modules
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     # Aponta para o backend exposto na sua máquina local
+  #     - NEXT_PUBLIC_DJANGO_API_URL=http://localhost:8000/api
+  #   depends_on:
+  #     - backend

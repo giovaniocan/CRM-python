@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
-from backend.config.views import CustomLoginView
+from config.views import CustomLoginView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
