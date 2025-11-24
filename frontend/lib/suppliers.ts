@@ -1,13 +1,11 @@
-// Adicione estes tipos ao arquivo frontend/lib/definitions.ts
-
-import { API_URL } from "./apiConfig";
+import { API_URL, getAuthHeaders } from "./apiConfig";
 import type { NewSupplier } from "./definitions";
 
 export async function createSupplier(supplierData: NewSupplier) {
   try {
     const response = await fetch(`${API_URL}/suppliers/`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
       body: JSON.stringify(supplierData),
     });
 
@@ -33,7 +31,7 @@ export async function updateSupplier(
   try {
     const response = await fetch(`${API_URL}/suppliers/${supplierId}/`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
       body: JSON.stringify(supplierData),
     });
     if (!response.ok) throw new Error("Erro ao atualizar fornecedor");
@@ -48,13 +46,12 @@ export async function deleteSupplier(supplierId: number) {
   try {
     const response = await fetch(`${API_URL}/suppliers/${supplierId}/`, {
       method: "DELETE",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
     });
     if (!response.ok) throw new Error("Erro ao deletar fornecedor");
-    
-    // CORREÇÃO: Não tenta ler JSON se for 204 No Content
+
     if (response.status === 204) {
-        return { success: true };
+      return { success: true };
     }
 
     return await response.json();
@@ -68,7 +65,7 @@ export async function listSuppliers() {
   try {
     const response = await fetch(`${API_URL}/suppliers/`, {
       method: "GET",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
     });
     if (!response.ok) throw new Error("Erro ao buscar fornecedores");
     return await response.json();
@@ -82,7 +79,7 @@ export async function getSupplier(supplierId: number) {
   try {
     const response = await fetch(`${API_URL}/suppliers/${supplierId}/`, {
       method: "GET",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- Atualizado
     });
     if (!response.ok) throw new Error("Erro ao buscar fornecedor");
     return await response.json();

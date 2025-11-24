@@ -1,13 +1,13 @@
 // frontend/lib/products.ts
-import { API_URL } from "./apiConfig";
+import { API_URL, getAuthHeaders } from "./apiConfig"; // Importe a nova função
 import type { LowStockResponse, Product, NewProduct } from "./definitions";
 
-// --- Função de Alerta (já existe) ---
+// --- Função de Alerta ---
 export async function getLowStockAlerts(): Promise<LowStockResponse> {
   try {
     const response = await fetch(`${API_URL}/products/low-stock/`, {
       method: "GET",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- USE AQUI
     });
     if (!response.ok) {
       throw new Error("Erro ao buscar alertas de estoque baixo");
@@ -25,16 +25,13 @@ export async function createProduct(productData: NewProduct) {
   try {
     const response = await fetch(`${API_URL}/products/`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- USE AQUI
       body: JSON.stringify(productData),
     });
-
+    // ... resto do código igual
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      const errorMessage =
-        errorData.detail ||
-        Object.values(errorData).flat().join(", ") ||
-        "Erro ao criar produto";
+      const errorMessage = errorData.detail || "Erro ao criar produto";
       throw new Error(errorMessage);
     }
     return await response.json();
@@ -51,7 +48,7 @@ export async function updateProduct(
   try {
     const response = await fetch(`${API_URL}/products/${productId}/`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- USE AQUI
       body: JSON.stringify(productData),
     });
     if (!response.ok) throw new Error("Erro ao atualizar produto");
@@ -66,12 +63,10 @@ export async function deleteProduct(productId: number) {
   try {
     const response = await fetch(`${API_URL}/products/${productId}/`, {
       method: "DELETE",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- USE AQUI
     });
-    // O Django ModelViewSet retorna 204 NO CONTENT na exclusão,
-    // que não tem corpo JSON. Por isso, não usamos response.json()
     if (!response.ok) throw new Error("Erro ao deletar produto");
-    return { success: true }; // Retorna um sucesso genérico
+    return { success: true };
   } catch (error) {
     console.error("Erro ao deletar produto:", error);
     throw error;
@@ -82,7 +77,7 @@ export async function listProducts(): Promise<Product[]> {
   try {
     const response = await fetch(`${API_URL}/products/`, {
       method: "GET",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- USE AQUI
     });
     if (!response.ok) throw new Error("Erro ao buscar produtos");
     return await response.json();
@@ -96,7 +91,7 @@ export async function getProduct(productId: number): Promise<Product> {
   try {
     const response = await fetch(`${API_URL}/products/${productId}/`, {
       method: "GET",
-      headers: { "Content-Type": "application/json" },
+      headers: getAuthHeaders(), // <--- USE AQUI
     });
     if (!response.ok) throw new Error("Erro ao buscar produto");
     return await response.json();
