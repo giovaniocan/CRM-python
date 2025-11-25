@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.core.exceptions import ValidationError
 
 # Create your views here.
 from rest_framework import viewsets
@@ -24,15 +25,23 @@ class SellingViewSet(viewsets.ModelViewSet):
         selling = serializer.save()
         
         # Cria os itens da venda
-        for item_data in items_data:
-            product = Product.objects.get(id=item_data['product_id'])
-            # Usa o preço do produto se não foi fornecido
-            price = item_data.get('price', product.price)
-            SellingItem.objects.create(
-                selling=selling,
-                product=product,
-                quantity=item_data['quantity'],
-                price=price
+        try:
+            for item_data in items_data:
+                product = Product.objects.get(id=item_data['product_id'])
+                # Usa o preço do produto se não foi fornecido
+                price = item_data.get('price', product.price)
+                SellingItem.objects.create(
+                    selling=selling,
+                    product=product,
+                    quantity=item_data['quantity'],
+                    price=price
+                )
+        except ValidationError as e:
+            # Remove a venda criada se houver erro nos itens
+            selling.delete()
+            return Response(
+                {'detail': str(e)},
+                status=status.HTTP_400_BAD_REQUEST
             )
         
         # Recalcula o total (já é feito automaticamente no save do SellingItem)
@@ -61,15 +70,26 @@ class SellingViewSet(viewsets.ModelViewSet):
         selling = serializer.save()
 
         if items_data is not None:
+            # Salva os itens antigos para restaurar estoque em caso de erro
+            old_items = list(selling.items.all())
             selling.items.all().delete()
-            for item_data in items_data:
-                product = Product.objects.get(id=item_data['product_id'])
-                price = item_data.get('price', product.price)
-                SellingItem.objects.create(
-                    selling=selling,
-                    product=product,
-                    quantity=item_data['quantity'],
-                    price=price
+            try:
+                for item_data in items_data:
+                    product = Product.objects.get(id=item_data['product_id'])
+                    price = item_data.get('price', product.price)
+                    SellingItem.objects.create(
+                        selling=selling,
+                        product=product,
+                        quantity=item_data['quantity'],
+                        price=price
+                    )
+            except ValidationError as e:
+                # Restaura os itens antigos em caso de erro
+                for old_item in old_items:
+                    old_item.save()
+                return Response(
+                    {'detail': str(e)},
+                    status=status.HTTP_400_BAD_REQUEST
                 )
 
         selling.refresh_from_db()

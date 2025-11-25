@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 
 from decimal import Decimal
 from clients.models import Client
@@ -55,9 +56,23 @@ class SellingItem(models.Model):
         if self.pk:
             previous = SellingItem.objects.get(pk=self.pk)
             delta = self.quantity - previous.quantity
+            # Para edição, verifica se o novo estoque ficaria negativo
+            current_stock = getattr(self.product, "quantity_in_stock", 0) or 0
+            # Adiciona de volta a quantidade anterior (já que será subtraída novamente)
+            available_stock = current_stock + previous.quantity
+            if self.quantity > available_stock:
+                raise ValidationError(
+                    f"Quantidade indisponível em estoque. Disponível: {available_stock}"
+                )
         else:
             previous = None
             delta = self.quantity
+            # Para criação, verifica se há estoque suficiente
+            current_stock = getattr(self.product, "quantity_in_stock", 0) or 0
+            if self.quantity > current_stock:
+                raise ValidationError(
+                    f"Quantidade indisponível em estoque. Disponível: {current_stock}"
+                )
 
         self.subtotal = Decimal(str(self.price)) * Decimal(str(self.quantity))
         super().save(*args, **kwargs)
