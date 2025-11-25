@@ -121,9 +121,11 @@ export default function ViewSellingPage() {
                 <p className="text-xs font-semibold text-gray-500 uppercase">
                   Funcionário
                 </p>
-                <p className="mt-1 text-gray-900">{selling.employee.name}</p>
+                <p className="mt-1 text-gray-900">
+                  {selling.employee?.name ?? "Não informado"}
+                </p>
                 <p className="text-sm text-gray-500">
-                  {selling.employee.department}
+                  {selling.employee?.department ?? "—"}
                 </p>
               </div>
             </div>

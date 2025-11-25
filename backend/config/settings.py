@@ -43,10 +43,7 @@ INSTALLED_APPS = [
     'clients',
     'suppliers',
     'products',
-<<<<<<< HEAD
-=======
     'sellings',
->>>>>>> 54cea38 (feat/crud-sellings)
     'rest_framework_simplejwt',
 ]
 

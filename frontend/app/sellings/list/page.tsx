@@ -149,7 +149,7 @@ export default function SellingsListPage() {
                     {selling.client.name}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {selling.employee.name}
+                    {selling.employee?.name ?? "—"}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {selling.items.length} item(s)

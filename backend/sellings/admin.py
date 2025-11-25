@@ -1,8 +1,5 @@
 from django.contrib import admin
-<<<<<<< HEAD
 
-# Register your models here.
-=======
 from .models import Selling, SellingItem
 
 class SellingItemInline(admin.TabularInline):
@@ -20,4 +17,3 @@ class SellingAdmin(admin.ModelAdmin):
 class SellingItemAdmin(admin.ModelAdmin):
     list_display = ['id', 'selling', 'product', 'quantity', 'price', 'subtotal']
     list_filter = ['selling__created_at']
->>>>>>> 54cea38 (feat/crud-sellings)

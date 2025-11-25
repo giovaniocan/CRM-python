@@ -92,7 +92,8 @@ export default function SellingForm({
     if (initialData) {
       setFormData({
         client_id: initialData.client_id,
-        employee_id: initialData.employee_id,
+        employee_id:
+          initialData.employee_id === "" ? "" : Number(initialData.employee_id),
         items: initialData.items.map((item) => ({
           ...item,
           price: Number(item.price),
@@ -120,12 +121,6 @@ export default function SellingForm({
 
     const product = getProduct(Number(currentItem.product_id));
     if (!product) return;
-
-    const available = getAvailableStock(product);
-    if (currentItem.quantity > available) {
-      toast.error(`Quantidade indisponível. Estoque: ${available}`);
-      return;
-    }
 
     const newItem: SellingItemForm = {
       product_id: Number(currentItem.product_id),
@@ -176,8 +171,8 @@ export default function SellingForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.client_id || !formData.employee_id) {
-      toast.error("Selecione o cliente e o funcionário.");
+    if (!formData.client_id) {
+      toast.error("Selecione o cliente.");
       return;
     }
 
@@ -190,7 +185,8 @@ export default function SellingForm({
     try {
       const sellingData: NewSelling = {
         client_id: Number(formData.client_id),
-        employee_id: Number(formData.employee_id),
+        employee_id:
+          formData.employee_id === "" ? null : Number(formData.employee_id),
         items: formData.items,
       };
 
@@ -272,7 +268,7 @@ export default function SellingForm({
 
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Funcionário *
+                  Funcionário (opcional)
                 </label>
                 <select
                   value={formData.employee_id}
@@ -284,9 +280,8 @@ export default function SellingForm({
                     });
                   }}
                   className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-gray-900 transition-all duration-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none hover:border-gray-300"
-                  required
                 >
-                  <option value="">Selecione o funcionário</option>
+                  <option value="">Sem funcionário responsável</option>
                   {employees.map((employee) => (
                     <option key={employee.id} value={employee.id}>
                       {employee.name} - {employee.department}

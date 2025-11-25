@@ -11,7 +11,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 type SellingFormState = {
   client_id: number;
-  employee_id: number;
+  employee_id: number | "";
   items: {
     product_id: number;
     quantity: number;
@@ -36,7 +36,7 @@ export default function EditSellingPage() {
         const selling: Selling = await getSelling(sellingId);
         setInitialData({
           client_id: selling.client.id,
-          employee_id: selling.employee.id,
+          employee_id: selling.employee?.id ?? "",
           items: selling.items.map((item) => ({
             product_id: item.product.id,
             quantity: item.quantity,

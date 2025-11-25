@@ -1,8 +1,6 @@
-<<<<<<< HEAD
 from django.shortcuts import render
 
 # Create your views here.
-=======
 from rest_framework import viewsets
 from .models import Selling, SellingItem
 from .serializers import SellingSerializer
@@ -76,4 +74,3 @@ class SellingViewSet(viewsets.ModelViewSet):
 
         selling.refresh_from_db()
         return Response(SellingSerializer(selling).data)
->>>>>>> 54cea38 (feat/crud-sellings)

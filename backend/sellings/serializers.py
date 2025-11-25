@@ -38,11 +38,13 @@ class SellingSerializer(serializers.ModelSerializer):
         source='client',
         write_only=True
     )
-    employee = EmployeeSerializer(read_only=True)
+    employee = EmployeeSerializer(read_only=True, required=False, allow_null=True)
     employee_id = serializers.PrimaryKeyRelatedField(
         queryset=Employee.objects.all(),
         source='employee',
-        write_only=True
+        write_only=True,
+        required=False,
+        allow_null=True
     )
     items = SellingItemSerializer(many=True, read_only=True)
 
