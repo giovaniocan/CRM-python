@@ -56,12 +56,6 @@ export function Sidebar({ isOpen }: SidebarProps) {
       icon: ShoppingCart,
       roles: ["admin", "employee"],
     },
-    {
-      href: "/settings",
-      label: "Configurações",
-      icon: Settings,
-      roles: ["admin"],
-    },
   ];
 
   // Filtra os links

@@ -74,4 +74,37 @@ export type NewProduct = Omit<Product, "id" | "created_at" | "updated_at" | "is_
 export type ClientMetrics = {
   new_this_month: number;
   total_clients: number;
+
+};
+
+/// SELLINGS
+export type SellingItem = {
+  id: number;
+  product: Product;
+  product_id: number;
+  quantity: number;
+  price: number;
+  subtotal: number;
+};
+
+export type Selling = {
+  id: number;
+  client: Client;
+  client_id: number;
+  employee?: Employee | null;
+  employee_id?: number | null;
+  total: number;
+  items: SellingItem[];
+  created_at: string;
+  updated_at: string;
+};
+
+export type NewSelling = {
+  client_id: number;
+  employee_id: number | null;
+  items: {
+    product_id: number;
+    quantity: number;
+    price: number;
+  }[];
 };
