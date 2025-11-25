@@ -56,12 +56,15 @@ export function Sidebar({ isOpen }: SidebarProps) {
       icon: ShoppingCart,
       roles: ["admin", "employee"],
     },
+<<<<<<< HEAD
     {
       href: "/settings",
       label: "Configurações",
       icon: Settings,
       roles: ["admin"],
     },
+=======
+>>>>>>> 54cea38 (feat/crud-sellings)
   ];
 
   // Filtra os links

@@ -28,4 +28,8 @@ urlpatterns = [
     path('api/', include('clients.urls')),
     path('api/', include('suppliers.urls')),
     path('api/', include('products.urls')),
+<<<<<<< HEAD
+=======
+    path('api/', include('sellings.urls')),
+>>>>>>> 54cea38 (feat/crud-sellings)
 ]
