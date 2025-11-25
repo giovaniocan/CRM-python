@@ -16,9 +16,9 @@ class Command(BaseCommand):
             print("Grupo 'Funcionarios' criado.")
 
         # 2. Criar Superusuário
-        username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'admin')
+        username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'teste')
         email = os.environ.get('DJANGO_SUPERUSER_EMAIL', 'admin@mojuro.com')
-        password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', 'admin123')
+        password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', 'teste123')
 
         if not User.objects.filter(username=username).exists():
             print(f"Criando superusuário: {username}...")

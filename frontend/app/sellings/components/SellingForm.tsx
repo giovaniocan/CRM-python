@@ -122,6 +122,22 @@ export default function SellingForm({
     const product = getProduct(Number(currentItem.product_id));
     if (!product) return;
 
+    const available = getAvailableStock(product);
+    
+    // Calcula quantos itens deste produto já estão na venda
+    const alreadyInCart = formData.items
+      .filter((item) => item.product_id === Number(currentItem.product_id))
+      .reduce((sum, item) => sum + item.quantity, 0);
+    
+    const totalRequested = alreadyInCart + currentItem.quantity;
+    
+    if (totalRequested > available) {
+      toast.error(
+        `Quantidade indisponível em estoque. Disponível: ${available}`
+      );
+      return;
+    }
+
     const newItem: SellingItemForm = {
       product_id: Number(currentItem.product_id),
       quantity: currentItem.quantity,
@@ -148,6 +164,33 @@ export default function SellingForm({
     field: keyof SellingItemForm,
     value: number
   ) => {
+    if (field === "quantity") {
+      const item = formData.items[index];
+      const product = getProduct(item.product_id);
+      if (!product) return;
+      
+      const available = getAvailableStock(product);
+      
+      // Calcula quantos itens deste produto já estão na venda (exceto o item atual)
+      const alreadyInCart = formData.items
+        .filter((it, i) => it.product_id === item.product_id && i !== index)
+        .reduce((sum, it) => sum + it.quantity, 0);
+      
+      const totalRequested = alreadyInCart + value;
+      
+      if (value < 1) {
+        toast.error("A quantidade deve ser pelo menos 1.");
+        return;
+      }
+      
+      if (totalRequested > available) {
+        toast.error(
+          `Quantidade indisponível em estoque. Disponível: ${available}`
+        );
+        return;
+      }
+    }
+    
     setFormData((prev) => ({
       ...prev,
       items: prev.items.map((item, i) =>
