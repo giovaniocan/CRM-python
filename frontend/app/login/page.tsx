@@ -45,7 +45,7 @@ export default function LoginPage() {
               priority
             />
           </div>
-          <h1 className="text-2xl font-bold text-white">Mojuro ERP</h1>
+          <h1 className="text-2xl font-bold text-white">Mojuro PDV</h1>
           <p className="text-indigo-200 text-sm mt-2">
             Faça login para continuar
           </p>

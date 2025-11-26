@@ -6,12 +6,7 @@ import { ArrowLeft, Plus, Trash2, ShoppingCart, Save } from "lucide-react";
 import { listClients } from "@/lib/clients";
 import { listEmployees } from "@/lib/employees";
 import { listProducts } from "@/lib/products";
-import type {
-  Client,
-  Employee,
-  Product,
-  NewSelling,
-} from "@/lib/definitions";
+import type { Client, Employee, Product, NewSelling } from "@/lib/definitions";
 import { formatCurrencyBRL } from "@/lib/format";
 import { toast } from "react-toastify";
 
@@ -123,14 +118,14 @@ export default function SellingForm({
     if (!product) return;
 
     const available = getAvailableStock(product);
-    
+
     // Calcula quantos itens deste produto já estão na venda
     const alreadyInCart = formData.items
       .filter((item) => item.product_id === Number(currentItem.product_id))
       .reduce((sum, item) => sum + item.quantity, 0);
-    
+
     const totalRequested = alreadyInCart + currentItem.quantity;
-    
+
     if (totalRequested > available) {
       toast.error(
         `Quantidade indisponível em estoque. Disponível: ${available}`
@@ -168,21 +163,21 @@ export default function SellingForm({
       const item = formData.items[index];
       const product = getProduct(item.product_id);
       if (!product) return;
-      
+
       const available = getAvailableStock(product);
-      
+
       // Calcula quantos itens deste produto já estão na venda (exceto o item atual)
       const alreadyInCart = formData.items
         .filter((it, i) => it.product_id === item.product_id && i !== index)
         .reduce((sum, it) => sum + it.quantity, 0);
-      
+
       const totalRequested = alreadyInCart + value;
-      
+
       if (value < 1) {
         toast.error("A quantidade deve ser pelo menos 1.");
         return;
       }
-      
+
       if (totalRequested > available) {
         toast.error(
           `Quantidade indisponível em estoque. Disponível: ${available}`
@@ -190,7 +185,7 @@ export default function SellingForm({
         return;
       }
     }
-    
+
     setFormData((prev) => ({
       ...prev,
       items: prev.items.map((item, i) =>
@@ -236,8 +231,8 @@ export default function SellingForm({
       await onSubmit(sellingData);
       onSuccess?.();
       router.push(successRedirect);
-    } catch (error: any) {
-      toast.error(error.message || "Erro ao salvar venda.");
+    } catch {
+      toast.error("Erro ao salvar venda.");
     } finally {
       setSubmitting(false);
     }
@@ -440,37 +435,37 @@ export default function SellingForm({
                           <td className="px-4 py-3 text-sm text-gray-900">
                             {product?.name || "Produto não encontrado"}
                           </td>
-                      <td className="px-4 py-3 text-sm text-gray-500">
-                        <input
-                          type="number"
-                          min={1}
-                          value={item.quantity}
-                          onChange={(e) =>
-                            updateItemField(
-                              index,
-                              "quantity",
-                              parseInt(e.target.value) || 1
-                            )
-                          }
-                          className="w-24 rounded-lg border border-gray-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none"
-                        />
-                      </td>
-                      <td className="px-4 py-3 text-sm text-gray-500">
-                        <input
-                          type="number"
-                          min={0}
-                          step="0.01"
-                          value={item.price}
-                          onChange={(e) =>
-                            updateItemField(
-                              index,
-                              "price",
-                              Number(e.target.value) || 0
-                            )
-                          }
-                          className="w-32 rounded-lg border border-gray-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none"
-                        />
-                      </td>
+                          <td className="px-4 py-3 text-sm text-gray-500">
+                            <input
+                              type="number"
+                              min={1}
+                              value={item.quantity}
+                              onChange={(e) =>
+                                updateItemField(
+                                  index,
+                                  "quantity",
+                                  parseInt(e.target.value) || 1
+                                )
+                              }
+                              className="w-24 rounded-lg border border-gray-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none"
+                            />
+                          </td>
+                          <td className="px-4 py-3 text-sm text-gray-500">
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.01"
+                              value={item.price}
+                              onChange={(e) =>
+                                updateItemField(
+                                  index,
+                                  "price",
+                                  Number(e.target.value) || 0
+                                )
+                              }
+                              className="w-32 rounded-lg border border-gray-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none"
+                            />
+                          </td>
                           <td className="px-4 py-3 text-sm font-semibold text-gray-900">
                             {formatCurrencyBRL(item.price * item.quantity)}
                           </td>
@@ -535,4 +530,3 @@ export default function SellingForm({
     </div>
   );
 }
-

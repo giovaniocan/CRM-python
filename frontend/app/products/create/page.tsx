@@ -128,7 +128,9 @@ export default function CreateProductPage() {
 
         {/* Título */}
         <div className="mb-4">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Novo Produto</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Novo Produto
+          </h1>
           <p className="text-gray-600">
             Preencha as informações do item para cadastrá-lo no sistema
           </p>
@@ -232,8 +234,8 @@ export default function CreateProductPage() {
           <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="text-sm text-gray-500">
               <span className="font-medium">Dica:</span> O alerta será ativado
-              quando a "Qtd. em Estoque" for igual ou menor que o "Nível
-              Mínimo".
+              quando a {'"Qtd. em Estoque"'} for igual ou menor que o{" "}
+              {'"Nível Mínimo"'}.
             </div>
 
             <div className="flex gap-3 w-full sm:w-auto">

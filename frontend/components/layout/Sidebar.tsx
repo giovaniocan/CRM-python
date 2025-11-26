@@ -92,7 +92,7 @@ export function Sidebar({ isOpen }: SidebarProps) {
             transition-opacity duration-200
             ${isOpen ? "opacity-100" : "opacity-0"}`}
           >
-            Mojuro ERP
+            Mojuro PDV
           </span>
         )}
       </Link>

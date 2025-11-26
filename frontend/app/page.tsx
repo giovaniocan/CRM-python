@@ -10,12 +10,14 @@ import { useAuth } from "@/context/AuthContext";
 export default function HomePage() {
   // Estados
   const [lowStockCount, setLowStockCount] = useState(0);
-  const [clientMetrics, setClientMetrics] = useState({ new_this_month: 0, total_clients: 0 });
+  const [clientMetrics, setClientMetrics] = useState({
+    new_this_month: 0,
+    total_clients: 0,
+  });
   const [todaySales, setTodaySales] = useState(0);
   const [todaySalesCount, setTodaySalesCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth(); // <--- Pegue o usuário logado
-
 
   useEffect(() => {
     async function fetchAllData() {
@@ -24,7 +26,7 @@ export default function HomePage() {
         const [stockData, clientsData, sellingsData] = await Promise.all([
           getLowStockAlerts(),
           getClientMetrics(),
-          listSellings()
+          listSellings(),
         ]);
 
         setLowStockCount(stockData.count);
@@ -32,7 +34,7 @@ export default function HomePage() {
         const today = new Date();
         let countToday = 0;
         const totalToday = sellingsData.reduce(
-          (sum: number, selling: { created_at: string; total: any }) => {
+          (sum: number, selling: { created_at: string; total: number }) => {
             const createdAt = new Date(selling.created_at);
             const isToday =
               createdAt.getFullYear() === today.getFullYear() &&
@@ -46,7 +48,6 @@ export default function HomePage() {
         );
         setTodaySales(totalToday);
         setTodaySalesCount(countToday);
-        
       } catch (error) {
         console.error("Erro ao carregar dashboard:", error);
       } finally {
@@ -67,7 +68,6 @@ export default function HomePage() {
       </p>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        
         {/* Card 1: Vendas Hoje */}
         <div className="rounded-lg border bg-white p-5 shadow-sm">
           <div className="text-sm font-medium text-gray-500">Vendas (Hoje)</div>
@@ -77,7 +77,9 @@ export default function HomePage() {
           <div className="mt-1 text-sm text-gray-500">
             {loading
               ? "Calculando..."
-              : `${todaySalesCount} venda${todaySalesCount === 1 ? "" : "s"} hoje`}
+              : `${todaySalesCount} venda${
+                  todaySalesCount === 1 ? "" : "s"
+                } hoje`}
           </div>
           <div className="mt-1 text-xs text-gray-400">
             Atualizado às{" "}
@@ -109,9 +111,11 @@ export default function HomePage() {
           <div className="mt-2 text-3xl font-bold text-gray-900">
             {loading ? "..." : lowStockCount}
           </div>
-          <div className={`mt-1 text-sm ${
-            !loading && lowStockCount > 0 ? 'text-red-600' : 'text-gray-500'
-          }`}>
+          <div
+            className={`mt-1 text-sm ${
+              !loading && lowStockCount > 0 ? "text-red-600" : "text-gray-500"
+            }`}
+          >
             {loading
               ? "Carregando..."
               : lowStockCount > 0
@@ -119,7 +123,6 @@ export default function HomePage() {
               : "Estoque saudável"}
           </div>
         </div>
-
       </div>
     </div>
   );
